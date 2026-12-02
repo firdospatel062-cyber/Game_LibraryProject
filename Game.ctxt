@@ -1,0 +1,32 @@
+#BlueJ class context
+#Tue Dec 01 19:10:47 EST 2026
+comment0.target=Game
+comment0.text=\n A game in the library\: title, genre, platform, age rating and user ratings.\n\n @author Firdos Patel, Fatima Mousawi\n @version Fall 2026\n
+comment1.params=title genre platform ageRating
+comment1.target=Game(java.lang.String, java.lang.String, java.lang.String, java.lang.String)
+comment1.text=\n Creates a game with no ratings yet.\n
+comment10.params=rating
+comment10.target=void addRating(int)
+comment10.text=\n Adds a rating given by a user.\n
+comment11.target=double getAverageRating()
+comment11.text=\n Returns the average of all ratings, or 0 if there are none.\n
+comment12.target=void printDetails()
+comment12.text=\n Prints the game's details on one line.\n
+comment13.target=java.lang.String toString()
+comment13.text=\n Returns the game's details as text.\n
+comment14.params=other
+comment14.target=boolean equals(java.lang.Object)
+comment14.text=\n Two games are equal if they have the same title and platform.\n
+comment2.target=java.lang.String getTitle()
+comment3.target=java.lang.String getGenre()
+comment4.target=java.lang.String getPlatform()
+comment5.target=java.lang.String getAgeRating()
+comment6.params=title
+comment6.target=void setTitle(java.lang.String)
+comment7.params=genre
+comment7.target=void setGenre(java.lang.String)
+comment8.params=platform
+comment8.target=void setPlatform(java.lang.String)
+comment9.params=ageRating
+comment9.target=void setAgeRating(java.lang.String)
+numComments=15

@@ -1,78 +1,83 @@
 import java.util.ArrayList;
+
 /**
- * Write a description of class Game here.
+ * A game in the library: title, genre, platform, age rating and user ratings.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author Firdos Patel, Fatima Mousawi
+ * @version Fall 2026
  */
-public class Game
-{
-    // instance variables - replace the example below with your own
+public class Game {
     private String title;
     private String genre;
     private String platform;
     private String ageRating;
-    private ArrayList <Integer> ratings;
+    private ArrayList<Integer> ratings;
+
     /**
-     * Constructor for objects of class Game
+     * Creates a game with no ratings yet.
      */
-    public Game(String title, String genre, String platform, String ageRating)
-    {
+    public Game(String title, String genre, String platform, String ageRating) {
         this.title = title;
         this.genre = genre;
         this.platform = platform;
         this.ageRating = ageRating;
         ratings = new ArrayList<Integer>();
-        
+    }
+
+    public String getTitle() { return title; }
+    public String getGenre() { return genre; }
+    public String getPlatform() { return platform; }
+    public String getAgeRating() { return ageRating; }
+
+    public void setTitle(String title) { this.title = title; }
+    public void setGenre(String genre) { this.genre = genre; }
+    public void setPlatform(String platform) { this.platform = platform; }
+    public void setAgeRating(String ageRating) { this.ageRating = ageRating; }
+
+    /**
+     * Adds a rating given by a user.
+     */
+    public void addRating(int rating) {
+        ratings.add(rating);
     }
 
     /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * Returns the average of all ratings, or 0 if there are none.
      */
-    public String getTitle()
-    {
-        return title;
-    }
-    
-    public String getGenre()
-    {
-        return genre;
-    }
-    
-    public String getPlatform()
-    {
-        return platform;
-    }
-    
-    public String getAgeRating()
-    {
-        return ageRating;
-    }
-    
-    public void addRating(int rating)
-    {
-        ratings.add(rating);
-    }
-    
-    public double getAverageRating()
-    {
-        if (ratings.size() == 0)
-        {
+    public double getAverageRating() {
+        if (ratings.size() == 0) {
             return 0;
         }
         int sum = 0;
-        for (int i = 0; i < ratings.size(); i++)
-        {
-            sum += ratings.get(i);
+        for (int r : ratings) {
+            sum += r;
         }
-        return (double) sum/ratings.size(); 
+        return (double) sum / ratings.size();
     }
-    
+
+    /**
+     * Prints the game's details on one line.
+     */
     public void printDetails() {
-        System.out.println(title + " | " + genre + " | " + platform + " | " 
-        + ageRating + " | Avg rating:" + getAverageRating()); 
+        System.out.println(toString());
+    }
+
+    /**
+     * Returns the game's details as text.
+     */
+    public String toString() {
+        return title + " | " + genre + " | " + platform + " | "
+            + ageRating + " | Avg rating: " + getAverageRating();
+    }
+
+    /**
+     * Two games are equal if they have the same title and platform.
+     */
+    public boolean equals(Object other) {
+        if (other instanceof Game) {
+            Game g = (Game) other;
+            return title.equals(g.title) && platform.equals(g.platform);
+        }
+        return false;
     }
 }
