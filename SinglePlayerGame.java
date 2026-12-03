@@ -8,11 +8,16 @@
 public class SinglePlayerGame extends Game {
   public SinglePlayerGame(String title, String genre, String platform, String ageRating)
   {
+      //Creates a single player game.
       super (title, genre, platform, ageRating);
   }
   
-  public void printDetails(){
-      super.printDetails();
-      System.out.println(" Type: Single-player ");
+  public String toString(){
+      //Returns the game's details as text.
+      return super.toString() + " | Single-Player";
+  }
+  
+  public boolean equals(Object other){
+      return other instanceof SinglePlayerGame && super.equals(other);
   }
 }

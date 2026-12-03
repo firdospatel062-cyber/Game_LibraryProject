@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-
+//Holds the games and plat sessions and runs the text menu.
 public class GameLibrary {
     private String name;
     private ArrayList<Game> games;
@@ -38,6 +38,22 @@ public class GameLibrary {
                 default: System.out.println("Invalid choice.");
             }
         }
+    }
+    
+    public String getName() { return name;} 
+    
+    public String toString(){
+        //Returns a short summary of the library
+        return name + ": " + games.size() + "games, " + sessions.size() + "session";
+    }
+    
+    public boolean equals(Object other){
+        //Two libraries are equal if they have thee same name
+        if (other instanceof GameLibrary){
+            GameLibrary l = (GameLibrary) other;
+            return name.equals(l.name);
+        }
+        return false;
     }
 
     private void printMenu() {
