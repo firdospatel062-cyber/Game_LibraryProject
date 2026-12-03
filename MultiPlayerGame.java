@@ -6,7 +6,7 @@ public class MultiPlayerGame extends Game {
         this.maxPlayers = maxPlayers;
     }
 
-    public int getMaxPlayerss() { return maxPlayers; }
+    public int getMaxPlayers() { return maxPlayers; }
     
     public void setMaxPlayers(int maxPlayers) { this.maxPlayers = maxPlayers; }
     
