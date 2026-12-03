@@ -42,21 +42,21 @@ public class MultiPlayerGameTest
     
     @Test
     public void testGetMaxPlayers(){
-        MultiPlayerGame m = new MultiPlayerGame("Mario Kart", "SPORTS", "E", 4);
-        aassertEquals(4, m.getMaxPlayers());
+        MultiPlayerGame m = new MultiPlayerGame("Mario Kart", "SPORTS", "SWITCH", "E", 4);
+        assertEquals(4, m.getMaxPlayers());
     }
     
     @Test
     public void testSetMaxPlayers(){
-        MultiPlayerGame m = new MultiPlayerGame("Mario Kart", "SPORTS", "E", 4);
+        MultiPlayerGame m = new MultiPlayerGame("Mario Kart", "SPORTS","SWITCH","E", 4);
         m.setMaxPlayers(2);
         assertEquals(2, m.getMaxPlayers());
     }
     
     @Test
     public void testEquals(){
-        MultiPlayerGame a = new MultiPlayerGame("Mario Kart", "SPORTS", "E", 4);
-        MultiPlayerGame b = new MultiPlayerGame("Mario Kart", "SPORTS", "E", 4);
+        MultiPlayerGame a = new MultiPlayerGame("Mario Kart", "SPORTS", "SWITCH", "E", 4);
+        MultiPlayerGame b = new MultiPlayerGame("Mario Kart", "SPORTS", "SWITCH", "E", 4);
         assertTrue(a.equals(b));
     }
 }
