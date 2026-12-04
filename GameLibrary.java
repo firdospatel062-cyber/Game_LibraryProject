@@ -96,12 +96,18 @@ public class GameLibrary {
         return null;
     }
 
-    private void printLibraryDetails() {
+        private void printLibraryDetails() {
+        int total = 0;
+        for (GameSession s : sessions) {
+            total += s.getMinutes();
+        }
         System.out.println("Library: " + name);
         System.out.println("Games: " + games.size());
         System.out.println("Sessions played: " + sessions.size());
+        System.out.println("Total minutes played: " + total);
     }
-
+    
+    
     private void listAll() {
         for (Game g : games) {
             g.printDetails();
@@ -140,13 +146,25 @@ public class GameLibrary {
             System.out.println("No top-rated games yet.");
         }
     }
-
-    private void printGameDetails() {
+    
+        private int getTotalMinutes(Game game) {
+        int total = 0;
+        for (GameSession s : sessions) {
+            if (s.getGame().equals(game)) {
+                total += s.getMinutes();
+            }
+        }
+        return total;
+    }
+    
+        private void printGameDetails() {
         Game g = chooseGame();
         if (g != null) {
             g.printDetails();
+            System.out.println("   Total minutes played: " + getTotalMinutes(g));
         }
     }
+    
 
     private void rateGame() {
         Game g = chooseGame();
@@ -211,4 +229,5 @@ public class GameLibrary {
         }
         System.out.println("Game added!");
     }
+    
 }
