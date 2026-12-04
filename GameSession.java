@@ -20,14 +20,14 @@ public class GameSession {
     
     public String toString(){
         //Returns the session as a text
-        return game.getTitle() + " - " + minutes + "min";
+        return game.getTitle() + " - " + minutes +  " min";
     }
     
     public boolean equals(Object other){
         //Equals if the game and minutes are equals.
         if (other instanceof GameSession){
             GameSession s = (GameSession) other;
-            return super.equals(s.game) && minutes == s.minutes;
+            return game.equals (s.game) && minutes == s.minutes;
         }
         return false;
     }
