@@ -39,18 +39,21 @@ public class OnlineGameTest
     public void tearDown()
     {
     }
+    // getRegion returns the server region
+
         @Test
     public void testGetRegion() {
         OnlineGame o = new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East");
         assertEquals("NA-East", o.getRegion());
     }
-
+    // setRegion changes the server region
     @Test
     public void testSetRegion() {
         OnlineGame o = new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East");
         o.setRegion("Europe");
         assertEquals("Europe", o.getRegion());
     }
+    // Online games with the same details are equal
 
     @Test
     public void testEquals() {
@@ -58,7 +61,8 @@ public class OnlineGameTest
         OnlineGame b = new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East");
         assertTrue(a.equals(b));
     }
-
+    // Games with different regions are not equal
+    
     @Test
     public void testNotEqualsWithDifferentRegion() {
         OnlineGame a = new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East");
