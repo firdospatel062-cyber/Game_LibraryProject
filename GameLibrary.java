@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-//Holds the games and plat sessions and runs the text menu.
+// Holds the games and play sessions and runs the text menu.
 public class GameLibrary {
     private String name;
     private ArrayList<Game> games;
@@ -18,12 +18,15 @@ public class GameLibrary {
         games.add(new MultiPlayerGame("Mario Kart", "SPORTS", "SWITCH", "E", 4));
         games.add(new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East"));
     }
+    // Shows the menu again and again until the user types 0
 
     public void run() {
         int choice = -1;
         while (choice != 0) {
             printMenu();
             choice = readInt();
+            // each number calls the method for that menu option
+
             switch (choice) {
                 case 1: printLibraryDetails(); break;
                 case 2: listAll(); break;
@@ -95,6 +98,7 @@ public class GameLibrary {
         System.out.println("Invalid game.");
         return null;
     }
+    // Menu option 1: prints the library name, games, sessions and total minutes
 
         private void printLibraryDetails() {
         int total = 0;
@@ -107,22 +111,24 @@ public class GameLibrary {
         System.out.println("Total minutes played: " + total);
     }
     
-    
+    // Menu option 2: prints every game in the library
     private void listAll() {
         for (Game g : games) {
             g.printDetails();
         }
     }
-
+    // Menu option 3: prints only the games that match a genre, platform or age rating
     private void listByFilter() {
         System.out.println("Filter by: 1. Genre  2. Platform  3. Age rating");
         int f = readInt();
+        // the filter choice must be 1, 2 or 3
         if (f < 1 || f > 3) {
             System.out.println("Invalid filter.");
             return;
         }
         System.out.print("Enter the value (example: RPG, PC, E): ");
         String wanted = scanner.nextLine();
+        // equalsIgnoreCase ignores capital letters, so rpg and RPG both match
         for (Game g : games) {
             if (f == 1 && g.getGenre().equalsIgnoreCase(wanted)) {
                 g.printDetails();
@@ -133,8 +139,10 @@ public class GameLibrary {
             }
         }
     }
-
+    // Menu option 4: prints the games with an average rating of 4.0 or more
     private void listTopRated() {
+        // found remembers whether at least one top-rated game was printed
+
         boolean found = false;
         for (Game g : games) {
             if (g.getAverageRating() >= 4.0) {
@@ -146,7 +154,7 @@ public class GameLibrary {
             System.out.println("No top-rated games yet.");
         }
     }
-    
+    // Adds up the minutes of all the sessions of one game
         private int getTotalMinutes(Game game) {
         int total = 0;
         for (GameSession s : sessions) {
@@ -156,7 +164,7 @@ public class GameLibrary {
         }
         return total;
     }
-    
+    // Menu option 5: prints one game and the total minutes played on it
         private void printGameDetails() {
         Game g = chooseGame();
         if (g != null) {
@@ -165,7 +173,7 @@ public class GameLibrary {
         }
     }
     
-
+    // Menu option 6: adds a rating from 1 to 5 to a game
     private void rateGame() {
         Game g = chooseGame();
         if (g != null) {
@@ -179,7 +187,7 @@ public class GameLibrary {
             }
         }
     }
-
+    // Menu option 7: saves a play session (game and minutes played)
     private void startSession() {
         Game g = chooseGame();
         if (g != null) {
@@ -193,7 +201,7 @@ public class GameLibrary {
             }
         }
     }
-
+    // Menu option 8: prints all the saved play sessions
     private void printSessionLog() {
         if (sessions.size() == 0) {
             System.out.println("No sessions yet.");
@@ -202,7 +210,7 @@ public class GameLibrary {
             s.printSession();
         }
     }
-
+    // Menu option 9: asks for the details and adds a new game of the chosen type
     private void addGame() {
         System.out.print("Title: ");
         String title = scanner.nextLine();
@@ -214,6 +222,7 @@ public class GameLibrary {
         String age = scanner.nextLine();
 
         System.out.println("Type: 1. Single-player  2. Multi-player  3. Online");
+        // 1 = SinglePlayerGame, 2 = MultiPlayerGame, 3 = OnlineGame
         int type = readInt();
         if (type == 1) {
             games.add(new SinglePlayerGame(title, genre, platform, age));
