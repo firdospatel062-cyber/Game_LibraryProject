@@ -17,7 +17,9 @@ public class GameLibrary {
         games.add(new SinglePlayerGame("Zelda", "RPG", "SWITCH", "E"));
         games.add(new MultiPlayerGame("Mario Kart", "SPORTS", "SWITCH", "E", 4));
         games.add(new OnlineGame("Fortnite", "ACTION", "PC", "T", "NA-East"));
-    }
+        games.add(new SinglePlayerGame("Minecraft", "PUZZLE", "PC", "E"));
+        games.add(new MultiPlayerGame("FIFA", "SPORTS", "PLAYSTATION", "E", 2));
+       }
     // Shows the menu again and again until the user types 0
 
     public void run() {
